@@ -1,0 +1,50 @@
+
+# Local stack: app, postgres, redis.
+# Локальный стек: app, postgres, redis.
+#* Everything runs inside docker: db, redis and the terminal itself.
+#/ Всё крутится в докере: база, редис и сам терминал.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bs
+      POSTGRES_PASSWORD: bs
+      POSTGRES_DB: bashsocial
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bs -d bashsocial"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    ports:
+      - "5433:5432"
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    ports:
+      - "6379:6379"
+
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:
