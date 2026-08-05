@@ -1,0 +1,445 @@
+
+/* Color themes via CSS variables. */
+/* Цветовые темы через CSS-переменные. */
+:root {
+  --font: "SF Mono", Menlo, Monaco, Consolas, "Cascadia Mono", "DejaVu Sans Mono", monospace;
+  --font-size: 14px;
+}
+
+/* ---------------------------------------------------------------------------
+   kali — dark modern terminal, the default skin
+--------------------------------------------------------------------------- */
+body[data-theme="kali"] {
+  --bg: #101014;
+  --fg: #d6d6de;
+  --chrome: #1b1b22;
+  --chrome-border: #26262f;
+  --chrome-fg: #9a9aa5;
+  --prompt: #3ddc84;
+  --accent: #66d9ef;
+  --ok: #3ddc84;
+  --err: #f5574e;
+  --warn: #e6c352;
+  --dim: #6f6f7d;
+  --head: #f5f5f9;
+  --banner: #b388ff;
+  --notice: #b388ff;
+  --cursor: #3ddc84;
+  --status-fg: #8a8a96;
+}
+
+/* ---------------------------------------------------------------------------
+   macos — Apple Terminal look: frosted dark glass
+--------------------------------------------------------------------------- */
+body[data-theme="macos"] #window {
+  background: rgba(28, 30, 38, .92);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+
+body[data-theme="macos"] {
+  --bg: rgba(28, 30, 38, .92);
+  --fg: #f2f2f7;
+  --chrome: rgba(40, 42, 52, .8);
+  --chrome-border: #2c2e3a;
+  --chrome-fg: #9aa0b0;
+  --prompt: #5aa7ff;
+  --accent: #5aa7ff;
+  --ok: #30d158;
+  --err: #ff453a;
+  --warn: #ffd60a;
+  --dim: #8a8f9e;
+  --head: #ffffff;
+  --banner: #bf5af2;
+  --notice: #bf5af2;
+  --cursor: #5aa7ff;
+  --status-fg: #9aa0b0;
+}
+
+/* ---------------------------------------------------------------------------
+   green — green phosphor CRT monitor
+--------------------------------------------------------------------------- */
+body[data-theme="green"] {
+  --bg: #04150a;
+  --fg: #0f0;
+  --chrome: #03110a;
+  --chrome-border: #0a2e18;
+  --chrome-fg: #2e7d43;
+  --prompt: #0f0;
+  --accent: #8dff8d;
+  --ok: #0f0;
+  --err: #ff6b6b;
+  --warn: #ffe08a;
+  --dim: #2e7d43;
+  --head: #c8ffc8;
+  --banner: #4dff4d;
+  --notice: #4dff4d;
+  --cursor: #0f0;
+  --status-fg: #2e7d43;
+}
+
+/* ---------------------------------------------------------------------------
+   amber — amber phosphor, Fallout-terminal vibes
+--------------------------------------------------------------------------- */
+body[data-theme="amber"] {
+  --bg: #120a02;
+  --fg: #ffb000;
+  --chrome: #100902;
+  --chrome-border: #2b1c05;
+  --chrome-fg: #7a5a12;
+  --prompt: #ffb000;
+  --accent: #ffd866;
+  --ok: #ffb000;
+  --err: #ff5a3c;
+  --warn: #fff3c4;
+  --dim: #7a5a12;
+  --head: #ffe9a8;
+  --banner: #ffd866;
+  --notice: #ffd866;
+  --cursor: #ffb000;
+  --status-fg: #7a5a12;
+}
+
+/* ---------------------------------------------------------------------------
+   crt — old TV: ripple, convex glass, flicker, noise
+--------------------------------------------------------------------------- */
+body[data-theme="crt"] #window {
+  border-radius: 20px;
+  inset: 10px;
+  border: 3px solid #1a1a1a;
+  box-shadow: 0 0 60px rgba(255, 255, 255, .04) inset,
+              0 0 24px rgba(0, 0, 0, .85);
+}
+
+body[data-theme="crt"] #screen {
+  padding: 12px 16px 8px 26px;
+}
+
+body[data-theme="crt"] .fx-glass {
+  border-radius: 48%;
+  background: radial-gradient(ellipse 120% 95% at 50% 28%, rgba(255, 255, 255, .12) 0%, transparent 55%),
+              radial-gradient(ellipse 100% 100% at 50% 50%, transparent 58%, rgba(0, 0, 0, .28) 100%);
+}
+
+body[data-theme="crt"] #fx-noise { display: block; }
+
+body[data-theme="crt"] {
+  --bg: #0a0a0a;
+  --fg: #cfcfcf;
+  --chrome: #161616;
+  --chrome-border: #262626;
+  --chrome-fg: #777777;
+  --prompt: #ffd866;
+  --accent: #9be1ff;
+  --ok: #7ee787;
+  --err: #ff7b72;
+  --warn: #f2cc60;
+  --dim: #6e6e6e;
+  --head: #ffffff;
+  --banner: #f0b0ff;
+  --notice: #f0b0ff;
+  --cursor: #ffd866;
+  --status-fg: #777777;
+}
+
+/* ---------------------------------------------------------------------------
+   dos — classic MS-DOS, bright text on black
+--------------------------------------------------------------------------- */
+body[data-theme="dos"] {
+  --font: "Courier New", Courier, monospace;
+  --bg: #000;
+  --fg: #aaa;
+  --chrome: #000;
+  --chrome-border: #222;
+  --chrome-fg: #888;
+  --prompt: #fff;
+  --accent: #fff;
+  --ok: #aaa;
+  --err: #f00;
+  --warn: #ff0;
+  --dim: #666;
+  --head: #fff;
+  --banner: #0ff;
+  --notice: #0ff;
+  --cursor: #fff;
+  --status-fg: #888;
+}
+
+body[data-theme="dos"] #cmd { font-weight: 700; }
+
+/* ---------------------------------------------------------------------------
+   matrix — digital rain backdrop
+--------------------------------------------------------------------------- */
+body[data-theme="matrix"] #fx-matrix { display: block; }
+
+body[data-theme="matrix"] #fx { z-index: 0; }
+
+body[data-theme="matrix"] {
+  --bg: rgba(2, 19, 10, .82);
+  --fg: #0f0;
+  --chrome: rgba(2, 13, 7, .9);
+  --chrome-border: #08341a;
+  --chrome-fg: #0a5c2a;
+  --prompt: #0f0;
+  --accent: #7dffa9;
+  --ok: #0f0;
+  --err: #ff3b3b;
+  --warn: #f4ff7d;
+  --dim: #0a5c2a;
+  --head: #b6ffd0;
+  --banner: #41ff7f;
+  --notice: #41ff7f;
+  --cursor: #0f0;
+  --status-fg: #0a5c2a;
+}
+
+/* ---------------------------------------------------------------------------
+   retro — blue Command Prompt window
+--------------------------------------------------------------------------- */
+body[data-theme="retro"] {
+  --font: "Courier New", Courier, monospace;
+  --bg: #000080;
+  --fg: #fff;
+  --chrome: #00006e;
+  --chrome-border: #00009a;
+  --chrome-fg: #c8c8ff;
+  --prompt: #ffff00;
+  --accent: #ffff00;
+  --ok: #c8ffc8;
+  --err: #ff9090;
+  --warn: #ffffc8;
+  --dim: #b0b0e8;
+  --head: #ffffff;
+  --banner: #90ffff;
+  --notice: #90ffff;
+  --cursor: #ffff00;
+  --status-fg: #c8c8ff;
+}
+
+/* ---------------------------------------------------------------------------
+   hacker — neon green glow
+--------------------------------------------------------------------------- */
+body[data-theme="hacker"] {
+  --bg: #000;
+  --fg: #00ff41;
+  --chrome: #000;
+  --chrome-border: #0a4d20;
+  --chrome-fg: #0a8a37;
+  --prompt: #00ff41;
+  --accent: #5dff8a;
+  --ok: #00ff41;
+  --err: #ff2e4d;
+  --warn: #d6ff5d;
+  --dim: #0a8a37;
+  --head: #a9ffc2;
+  --banner: #00ff41;
+  --notice: #00ff41;
+  --cursor: #00ff41;
+  --status-fg: #0a8a37;
+}
+
+body[data-theme="hacker"] .line.plain,
+body[data-theme="hacker"] .line.accent,
+body[data-theme="hacker"] #prompt {
+  text-shadow: 0 0 6px rgba(0, 255, 65, .5);
+}
+
+/* ---------------------------------------------------------------------------
+   paper — light theme, ink on paper
+--------------------------------------------------------------------------- */
+body[data-theme="paper"] {
+  --bg: #e8e6df;
+  --fg: #26241f;
+  --chrome: #d8d6cd;
+  --chrome-border: #c2bfb4;
+  --chrome-fg: #6f6b60;
+  --prompt: #b00020;
+  --accent: #005f9e;
+  --ok: #1a7f37;
+  --err: #b00020;
+  --warn: #9a6b00;
+  --dim: #7a7669;
+  --head: #000000;
+  --banner: #6f42c1;
+  --notice: #6f42c1;
+  --cursor: #b00020;
+  --status-fg: #6f6b60;
+}
+
+/* ---------------------------------------------------------------------------
+   solarized — soft, classic palette
+--------------------------------------------------------------------------- */
+body[data-theme="solarized"] {
+  --bg: #002b36;
+  --fg: #839496;
+  --chrome: #002b36;
+  --chrome-border: #073642;
+  --chrome-fg: #586e75;
+  --prompt: #b58900;
+  --accent: #268bd2;
+  --ok: #859900;
+  --err: #dc322f;
+  --warn: #cb4b16;
+  --dim: #586e75;
+  --head: #93a1a1;
+  --banner: #d33682;
+  --notice: #d33682;
+  --cursor: #b58900;
+  --status-fg: #586e75;
+}
+
+/* ---------------------------------------------------------------------------
+   phantom — ghostly white on deep black
+--------------------------------------------------------------------------- */
+body[data-theme="phantom"] {
+  --bg: #05050a;
+  --fg: #e6e6ee;
+  --chrome: #0d0d16;
+  --chrome-border: #1c1c2a;
+  --chrome-fg: #6f6f8a;
+  --prompt: #e6e6ee;
+  --accent: #c8a2ff;
+  --ok: #9cefb0;
+  --err: #ff7a7a;
+  --warn: #ffd9a0;
+  --dim: #4f4f66;
+  --head: #ffffff;
+  --banner: #c8a2ff;
+  --notice: #c8a2ff;
+  --cursor: #e6e6ee;
+  --status-fg: #6f6f8a;
+}
+
+/* ---------------------------------------------------------------------------
+   vscode — VS Code Dark+, the default editor palette
+--------------------------------------------------------------------------- */
+body[data-theme="vscode"] {
+  --bg: #1e1e1e;
+  --fg: #d4d4d4;
+  --chrome: #252526;
+  --chrome-border: #3c3c3c;
+  --chrome-fg: #9d9d9d;
+  --prompt: #569cd6;
+  --accent: #569cd6;
+  --ok: #6a9955;
+  --err: #f14c4c;
+  --warn: #ce9178;
+  --dim: #858585;
+  --head: #ffffff;
+  --banner: #c586c0;
+  --notice: #c586c0;
+  --cursor: #aeafad;
+  --status-fg: #9d9d9d;
+}
+
+body[data-theme="vscode"] .line.head {
+  background: #264f78;
+  padding: 2px 6px;
+  margin: 4px -6px;
+  border-radius: 3px;
+}
+
+/* ---------------------------------------------------------------------------
+   vim — classic Vim: black canvas, green accents
+--------------------------------------------------------------------------- */
+body[data-theme="vim"] {
+  --bg: #000000;
+  --fg: #cccccc;
+  --chrome: #111111;
+  --chrome-border: #2a2a2a;
+  --chrome-fg: #777777;
+  --prompt: #5fd700;
+  --accent: #afd787;
+  --ok: #5fd700;
+  --err: #d75f5f;
+  --warn: #d7af5f;
+  --dim: #5f5f5f;
+  --head: #ffffff;
+  --banner: #87afff;
+  --notice: #87afff;
+  --cursor: #5fd700;
+  --status-fg: #777777;
+}
+
+body[data-theme="vim"] #titlebar {
+  border-bottom: 2px solid #5fd700;
+}
+
+body[data-theme="vim"] #statusbar {
+  background: #5fd700;
+  color: #000;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------------
+   xcode — Xcode Dark: cool blue-grays and the Xcode accent palette
+--------------------------------------------------------------------------- */
+body[data-theme="xcode"] {
+  --bg: #1f1f24;
+  --fg: #e6e6e6;
+  --chrome: #292a2e;
+  --chrome-border: #3a3b40;
+  --chrome-fg: #98989e;
+  --prompt: #5dd8ff;
+  --accent: #5dd8ff;
+  --ok: #6fc07a;
+  --err: #ff453a;
+  --warn: #ff9f0a;
+  --dim: #7a7a80;
+  --head: #ffffff;
+  --banner: #fc5fa8;
+  --notice: #fc5fa8;
+  --cursor: #e6e6e6;
+  --status-fg: #98989e;
+}
+
+body[data-theme="xcode"] #titlebar {
+  background: #2d2d32;
+}
+
+/* ---------------------------------------------------------------------------
+   tokyonight — neon night palette by folke
+--------------------------------------------------------------------------- */
+body[data-theme="tokyonight"] {
+  --bg: #1a1b26;
+  --fg: #c0caf5;
+  --chrome: #16161e;
+  --chrome-border: #292e42;
+  --chrome-fg: #565f89;
+  --prompt: #7aa2f7;
+  --accent: #7aa2f7;
+  --ok: #9ece6a;
+  --err: #f7768e;
+  --warn: #e0af68;
+  --dim: #565f89;
+  --head: #ffffff;
+  --banner: #bb9af7;
+  --notice: #bb9af7;
+  --cursor: #7aa2f7;
+  --status-fg: #565f89;
+}
+
+body[data-theme="tokyonight"] #cmd {
+  caret-color: #e0af68;
+}
+
+/* ---------------------------------------------------------------------------
+   dracula — the famous purple family
+--------------------------------------------------------------------------- */
+body[data-theme="dracula"] {
+  --bg: #282a36;
+  --fg: #f8f8f2;
+  --chrome: #21222c;
+  --chrome-border: #44475a;
+  --chrome-fg: #8a8f98;
+  --prompt: #50fa7b;
+  --accent: #bd93f9;
+  --ok: #50fa7b;
+  --err: #ff5555;
+  --warn: #f1fa8c;
+  --dim: #6272a4;
+  --head: #ffffff;
+  --banner: #ff79c6;
+  --notice: #ff79c6;
+  --cursor: #f8f8f2;
+  --status-fg: #6272a4;
+}

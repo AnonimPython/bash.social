@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- Terminal page shell. -->
+<!-- Каркас страницы терминала. -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bash.social — терминал</title>
+  <link rel="stylesheet" href="/static/css/terminal.css?v=7">
+  <link rel="stylesheet" href="/static/css/themes.css?v=7">
+</head>
+<body data-theme="kali">
+  <div id="fx" aria-hidden="true">
+    <canvas id="fx-noise"></canvas>
+    <canvas id="fx-matrix"></canvas>
+    <div class="fx fx-scanlines"></div>
+    <div class="fx fx-vignette"></div>
+    <div class="fx fx-glass"></div>
+    <div class="fx fx-flicker"></div>
+  </div>
+
+  <div id="window">
+    <div id="titlebar">
+      <span class="dot dot-red"></span>
+      <span class="dot dot-yellow"></span>
+      <span class="dot dot-green"></span>
+      <span id="title">guest@bash.social: ~ — zsh</span>
+    </div>
+
+    <div id="screen">
+      <div id="output" tabindex="-1"></div>
+      <div id="input-row">
+        <span id="prompt">guest@bash.social:~$</span>
+        <input id="cmd" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" autofocus>
+      </div>
+      <div id="hint"></div>
+    </div>
+
+    <div id="statusbar">
+      <span>bash.social</span>
+      <span id="status">ws: —</span>
+      <span id="theme-label">тема: kali</span>
+      <span class="spacer"></span>
+      <span id="clock"></span>
+    </div>
+  </div>
+
+  <script src="/static/js/effects.js"></script>
+  <script src="/static/js/terminal.js?v=7"></script>
+</body>
+</html>
