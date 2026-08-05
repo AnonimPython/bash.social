@@ -29,7 +29,11 @@ def theme_exists(name: str) -> bool:
 
 
 def theme_desc(name: str) -> str:
+    #* Description is translated with the language of the current request.
+    #/ Описание переводится языком текущего запроса.
+    from app.i18n import t
+
     for item in THEMES:
         if item[0] == name:
-            return f"{item[1]} — {item[2]}"
+            return f"{item[1]} — {t(item[2])}"
     return name

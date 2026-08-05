@@ -6,6 +6,7 @@ from app.cli.helpers import usage_hint
 from app.cli.parser import parse_page
 from app.cli.registry import command
 from app.exceptions import CliError
+from app.i18n import t
 from app.models.user import User
 from app.services import chat_service, friendship_service, group_service, user_service
 from app.utils.lines import accent, dim, err, head, mixed, ok, seg
@@ -180,7 +181,7 @@ async def cmd_find(ctx, args):
         if u.id in online:
             tags.append("online")
         if u.id in friend_ids:
-            tags.append("друг")
+            tags.append(t("друг"))
         row = [seg("accent", f"  {i:>3}"), seg("plain", f"  {u.nick}")]
         if tags:
             row.append(seg("dim", f"  ({', '.join(tags)})"))
@@ -233,7 +234,7 @@ async def ls_users(ctx, page: int) -> list:
         if u.id in online:
             tags.append("online")
         if u.id in friend_ids:
-            tags.append("друг")
+            tags.append(t("друг"))
         row = [seg("accent", f"  {i:>3}"), seg("plain", f"  {u.nick}")]
         if tags:
             row.append(seg("dim", f"  ({', '.join(tags)})"))
@@ -263,7 +264,10 @@ async def ls_friends(ctx, page: int) -> list:
         row = [
             seg("accent", f"  {i:>3}"),
             seg("plain", f"  {f.nick}"),
-            seg("ok" if is_online else "dim", f"  {'онлайн' if is_online else 'офлайн'}"),
+            seg(
+                "ok" if is_online else "dim",
+                f"  {t('онлайн') if is_online else t('офлайн')}",
+            ),
         ]
         if n:
             row.append(seg("dim", f"  ({n} нов.)"))

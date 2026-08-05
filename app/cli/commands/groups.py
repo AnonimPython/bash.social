@@ -8,6 +8,7 @@ from sqlalchemy import select
 
 from app.cli.helpers import usage_hint
 from app.cli.registry import command
+from app.config import settings
 from app.exceptions import CliError
 from app.models.user import User
 from app.services import chat_service, group_service
@@ -97,8 +98,10 @@ async def group_create(ctx, name: str) -> list:
     name = name.strip()
     if not name:
         return usage_hint(ctx)
-    if len(name) > 40:
-        raise CliError("Название группы слишком длинное. Максимум 40 символов.")
+    if len(name) > settings.group_name_max:
+        raise CliError(
+            f"Название группы слишком длинное. Максимум {settings.group_name_max} символов."
+        )
 
     async with ctx.open_db() as db:
         group = await group_service.create_group(db, ctx.user, name)
@@ -152,8 +155,8 @@ async def group_enter(ctx, slug: str, join: bool = False) -> list:
             lines.append(
                 mixed(
                     [
-                        seg("accent", f"{sender}: "),
-                        seg("plain", chat_service.message_text(message)),
+                        seg("accent", f"{sender}: ", raw=True),
+                        seg("plain", chat_service.message_text(message), raw=True),
                         seg("dim", "  " + fmt_clock(message.created_at)),
                     ]
                 )
@@ -238,8 +241,10 @@ async def group_rename(ctx, name: str) -> list:
         return [err("Сначала войди в группу: /group <код>")]
     if not name:
         return usage_hint(ctx)
-    if len(name) > 40:
-        raise CliError("Название группы слишком длинное. Максимум 40 символов.")
+    if len(name) > settings.group_name_max:
+        raise CliError(
+            f"Название группы слишком длинное. Максимум {settings.group_name_max} символов."
+        )
 
     gid = int(ctx.chat["id"])
     async with ctx.open_db() as db:

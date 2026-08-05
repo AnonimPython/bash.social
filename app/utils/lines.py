@@ -45,8 +45,13 @@ def clear_line() -> dict:
 
 #* One span inside a mixed line (colored nick + normal text).
 #/ Один отрезок внутри смешанной строки (цветной ник + обычный текст).
-def seg(style: str, text: str) -> dict:
-    return {"style": style, "text": text}
+def seg(style: str, text: str, raw: bool = False) -> dict:
+    #* raw=True marks user content that the i18n sink must not translate.
+    #/ raw=True помечает пользовательский контент, который sink не переводит.
+    item = {"style": style, "text": text}
+    if raw:
+        item["i18n"] = False
+    return item
 
 
 def mixed(*segs) -> dict:

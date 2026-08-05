@@ -19,6 +19,9 @@ LOGIN_KEY = "login:{}"
 
 
 async def register_user(db: AsyncSession, redis, nick: str, password: str, ip: str):
+    if not settings.register_enabled:
+        raise CliError("Регистрация временно отключена.")
+
     nick = validate_nick(nick)
     validate_password(password)
     _reject_nick_in_password(nick, password)
@@ -30,7 +33,12 @@ async def register_user(db: AsyncSession, redis, nick: str, password: str, ip: s
     if existing is not None:
         raise CliError(f"Ник «{nick}» уже занят. Придумай другой.")
 
-    user = User(nick=nick, password_hash=hash_password(password))
+    user = User(
+        nick=nick,
+        password_hash=hash_password(password),
+        theme=settings.default_theme,
+        lang=settings.default_lang,
+    )
     db.add(user)
     await db.commit()
     await db.refresh(user)

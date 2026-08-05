@@ -88,5 +88,12 @@ async def cmd_history(ctx, args):
     if not items:
         lines.append(dim("  История пуста."))
     for i, item in enumerate(items, 1):
-        lines.append(mixed([seg("dim", f"  {i:>3}"), seg("plain", f"  {item}")]))
+        lines.append(
+            mixed(
+                [
+                    seg("dim", f"  {i:>3}"),
+                    seg("plain", f"  {item}", raw=True),
+                ]
+            )
+        )
     return lines

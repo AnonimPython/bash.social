@@ -8,6 +8,7 @@ from app.cli.parser import split_args, split_command, strip_quotes
 from app.cli.registry import COMMANDS
 from app.config import settings
 from app.exceptions import CliError
+from app.i18n import default_lang, reset_lang, set_lang, translate
 from app.services.session_service import session_user
 from app.utils.lines import dim, err
 from app.utils.ratelimit import check
@@ -24,57 +25,63 @@ async def dispatch(ctx: TermContext, raw: str) -> dict:
 
     ctx.user = await _load_user(ctx)
 
-    if ctx.user is None:
-        ctx.chat = None
-    else:
-        ctx.chat = await load_chat(ctx.redis, ctx.user.id)
-        if _historable(name):
-            await ctx.redis.lpush(f"hist:{ctx.user.id}", raw)
-            await ctx.redis.ltrim(f"hist:{ctx.user.id}", 0, settings.hist_len - 1)
-        if not await check(ctx.redis, f"rl:cmd:{ctx.user.id}", 180, 60):
-            return out(ctx, [err("Слишком много команд. Подожди секунду.")])
-
-    #* Plain text: treat as a message in the active chat.
-    #/ Обычный текст: считаем сообщением в активном чате.
-    if name is None:
-        from app.cli.commands.chat import send_text
-
-        return out(ctx, await send_text(ctx, rest))
-
-    #* Confirmation choices answer a pending action (e.g. /delete_account).
-    #/ Выбор подтверждения отвечает на ожидающее действие (например /delete_account).
-    if name in ("y", "n"):
-        return out(ctx, await _handle_confirm(ctx, accept=name == "y"))
-
-    cmd = COMMANDS.get(name)
-    if cmd is None:
-        return out(
-            ctx,
-            [
-                err(f"Команда /{name} не найдена."),
-                dim("Набери /help — полный список команд."),
-            ],
-        )
-
-    ctx.cmd = cmd
-
-    #* /команда help — универсальная подсказка. Команды с self_help сами её выводят.
-    #/ /команда help — универсальная подсказка. Команды с self_help выводят её сами.
-    if args and args[0] == "help" and not cmd.self_help:
-        return out(ctx, [_help_of(cmd)])
-
-    if cmd.auth and not ctx.user:
-        return out(ctx, [err("Сначала войди в систему: /login <ник>")])
-
+    #* Handlers translate via app.i18n.t() with the language of this user.
+    #/ Обработчики переводят через app.i18n.t() языком этого пользователя.
+    token = set_lang(ctx.lang or (ctx.user.lang if ctx.user else None))
     try:
-        lines = await cmd.handler(ctx, args)
-    except CliError as exc:
-        lines = _convert_error(exc)
-    finally:
-        if ctx.user is not None:
-            await save_chat(ctx.redis, ctx.user.id, ctx.chat)
+        if ctx.user is None:
+            ctx.chat = None
+        else:
+            ctx.chat = await load_chat(ctx.redis, ctx.user.id)
+            if _historable(name):
+                await ctx.redis.lpush(f"hist:{ctx.user.id}", raw)
+                await ctx.redis.ltrim(f"hist:{ctx.user.id}", 0, settings.hist_len - 1)
+            if not await check(ctx.redis, f"rl:cmd:{ctx.user.id}", 180, 60):
+                return out(ctx, [err("Слишком много команд. Подожди секунду.")])
 
-    return out(ctx, lines)
+        #* Plain text: treat as a message in the active chat.
+        #/ Обычный текст: считаем сообщением в активном чате.
+        if name is None:
+            from app.cli.commands.chat import send_text
+
+            return out(ctx, await send_text(ctx, rest))
+
+        #* Confirmation choices answer a pending action (e.g. /delete_account).
+        #/ Выбор подтверждения отвечает на ожидающее действие (например /delete_account).
+        if name in ("y", "n"):
+            return out(ctx, await _handle_confirm(ctx, accept=name == "y"))
+
+        cmd = COMMANDS.get(name)
+        if cmd is None:
+            return out(
+                ctx,
+                [
+                    err(f"Команда /{name} не найдена."),
+                    dim("Набери /help — полный список команд."),
+                ],
+            )
+
+        ctx.cmd = cmd
+
+        #* /команда help — универсальная подсказка. Команды с self_help сами её выводят.
+        #/ /команда help — универсальная подсказка. Команды с self_help выводят её сами.
+        if args and args[0] == "help" and not cmd.self_help:
+            return out(ctx, [_help_of(cmd)])
+
+        if cmd.auth and not ctx.user:
+            return out(ctx, [err("Сначала войди в систему: /login <ник>")])
+
+        try:
+            lines = await cmd.handler(ctx, args)
+        except CliError as exc:
+            lines = _convert_error(exc)
+        finally:
+            if ctx.user is not None:
+                await save_chat(ctx.redis, ctx.user.id, ctx.chat)
+
+        return out(ctx, lines)
+    finally:
+        reset_lang(token)
 
 
 #* Privacy: only non-secret command lines may be saved to the server history.
@@ -173,18 +180,20 @@ def _convert_error(exc: CliError) -> list:
 #* Wraps handler output into a full client payload: prompt, chat, theme, session.
 #? Оборачивает вывод обработчика в полный ответ клиенту: промпт, чат, тема, сессия.
 def out(ctx: TermContext, lines: list) -> dict:
-    payload: dict = {"lines": lines}
+    lang = ctx.lang or (ctx.user.lang if ctx.user else None) or default_lang()
+    payload: dict = {"lines": _translate_lines(lines, lang)}
 
     if ctx.user is not None:
         payload["prompt"] = build_prompt(ctx.user.nick, ctx.chat)
         payload["chat"] = ctx.chat
         payload["theme"] = ctx.theme or ctx.user.theme
-        payload["lang"] = ctx.lang or ctx.user.lang or "ru"
+        payload["lang"] = lang
         payload["notifications"] = bool(ctx.user.notifications)
         payload["me"] = {"nick": ctx.user.nick, "theme": payload["theme"]}
     else:
         payload["prompt"] = build_prompt(None, None)
         payload["chat"] = None
+        payload["lang"] = lang
         payload["me"] = None
 
     if ctx.session_payload:
@@ -195,3 +204,20 @@ def out(ctx: TermContext, lines: list) -> dict:
         payload["logout"] = True
 
     return payload
+
+
+#* Sink: every string that reaches the client is translated here. User content
+#* (messages, nicks, past commands) is marked with i18n=False and left alone.
+#/ Sink: каждая строка, дошедшая до клиента, переводится здесь. Пользовательский
+#/ контент (сообщения, ники, история команд) помечен i18n=False и не трогается.
+def _translate_lines(lines: list, lang: str) -> list:
+    for line in lines:
+        if not isinstance(line, dict) or line.get("i18n") is False:
+            continue
+        if line.get("seg") and isinstance(line["seg"], list):
+            for span in line["seg"]:
+                if isinstance(span, dict) and span.get("i18n") is not False:
+                    span["text"] = translate(span["text"], lang)
+        elif line.get("text"):
+            line["text"] = translate(line["text"], lang)
+    return lines

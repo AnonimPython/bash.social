@@ -5,6 +5,7 @@
 from app.cli.registry import command
 from app.cli.theme_meta import THEMES, theme_desc, theme_exists
 from app.exceptions import CliError
+from app.i18n import t
 from app.models.user import User
 from app.utils.lines import accent, dim, head, mixed, ok, plain, seg
 
@@ -33,7 +34,7 @@ async def cmd_theme(ctx, args):
                     [
                         seg("accent", f"  {theme_name}"),
                         seg("plain", f" — {label}"),
-                        seg("dim", f" — {description}{marker}"),
+                        seg("dim", f" — {t(description)}{marker}"),
                     ]
                 )
             )

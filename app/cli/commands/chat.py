@@ -5,6 +5,7 @@
 from app.cli.helpers import convert_cli, usage_hint
 from app.cli.parser import strip_quotes
 from app.cli.registry import command
+from app.config import settings
 from app.exceptions import CliError
 from app.models.user import User
 from app.security.sanitize import sanitize_text
@@ -35,8 +36,10 @@ async def send_text(ctx, text: str) -> list:
     text = sanitize_text(strip_quotes(text).strip())
     if not text:
         return [err("Пустое сообщение.")]
-    if len(text) > 2000:
-        return [err("Сообщение слишком длинное. Максимум 2000 символов.")]
+    if len(text) > settings.max_msg:
+        return [
+            err(f"Сообщение слишком длинное. Максимум {settings.max_msg} символов.")
+        ]
 
     if not await check(ctx.redis, f"rl:msg:{ctx.user.id}", 60, 60):
         return [err("Слишком много сообщений. Подожди минуту.")]
@@ -59,11 +62,17 @@ async def send_text(ctx, text: str) -> list:
         return [chat_line(ctx.user.nick, text, fmt_clock(msg.created_at))]
 
 
-#* Builds a message row: nick + plain text + time.
-#/ Собирает строку сообщения: ник + обычный текст + время.
+#* Builds a message row: nick + plain text + time. Nick and text are user
+#* content, so the i18n sink must leave them untouched.
+#/ Собирает строку сообщения: ник + обычный текст + время. Ник и текст — это
+#/ пользовательский контент, который sink перевода не должен трогать.
 def chat_line(nick: str, text: str, clock: str) -> dict:
     return mixed(
-        [seg("accent", f"{nick}: "), seg("plain", text), seg("dim", "  " + clock)]
+        [
+            seg("accent", f"{nick}: ", raw=True),
+            seg("plain", text, raw=True),
+            seg("dim", "  " + clock),
+        ]
     )
 
 
