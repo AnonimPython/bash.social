@@ -367,6 +367,12 @@ The most important ones:
 | `BS_ALLOWED_ORIGINS` | empty (same host only) | comma-separated allowed WebSocket origins |
 | `BS_MAX_SESSIONS` | `5` | max active sessions per user |
 | `BS_SESSION_TTL` | `2592000` (30 days) | session lifetime in seconds |
+| `BS_DEFAULT_LANG` | `ru` | default UI language for new accounts and guests (`ru` or `en`); each user can override with `/language` |
+| `BS_DEFAULT_THEME` | `kali` | default theme for new accounts (any name from `/theme ls`) |
+| `BS_REGISTER_ENABLED` | `true` | set to `false` to disable new registrations (`/register` then says registration is disabled) |
+| `BS_NICK_MIN` / `BS_NICK_MAX` | `5` / `15` | nick length bounds |
+| `BS_PASSWORD_MIN` / `BS_PASSWORD_MAX` | `8` / `128` | password length bounds |
+| `BS_GROUP_NAME_MAX` | `40` | max group name length |
 
 Rate limits, input limits and pagination are configured the same way
 (`BS_REGISTER_RATE`, `BS_MSG_RATE`, `BS_MAX_INPUT`, `BS_PAGE_SIZE` and so on).

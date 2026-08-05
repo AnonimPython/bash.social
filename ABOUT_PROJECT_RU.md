@@ -143,6 +143,10 @@ bash.social/
   `BS_CMD_*`, `BS_WS_*`;
 - ограничения ввода: `BS_MAX_INPUT`, `BS_MAX_MSG`, `BS_MAX_WS_MESSAGE`,
   `BS_PAGE_SIZE`, `BS_HIST_LEN`;
+- язык, тема, регистрация: `BS_DEFAULT_LANG`, `BS_DEFAULT_THEME`,
+  `BS_REGISTER_ENABLED`;
+- границы имён и паролей: `BS_NICK_MIN`/`BS_NICK_MAX`,
+  `BS_PASSWORD_MIN`/`BS_PASSWORD_MAX`, `BS_GROUP_NAME_MAX`;
 - безопасность: `BS_ALLOWED_ORIGINS`, `BS_ENCRYPTION_KEY`, `BS_CONFIRM_TTL`.
 
 ### `app/database.py` — база данных

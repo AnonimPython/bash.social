@@ -143,6 +143,10 @@ What can be configured (see section 10 for details):
   `BS_CMD_*`, `BS_WS_*`;
 - input limits: `BS_MAX_INPUT`, `BS_MAX_MSG`, `BS_MAX_WS_MESSAGE`,
   `BS_PAGE_SIZE`, `BS_HIST_LEN`;
+- language, theme, registration: `BS_DEFAULT_LANG`, `BS_DEFAULT_THEME`,
+  `BS_REGISTER_ENABLED`;
+- name and password bounds: `BS_NICK_MIN`/`BS_NICK_MAX`,
+  `BS_PASSWORD_MIN`/`BS_PASSWORD_MAX`, `BS_GROUP_NAME_MAX`;
 - security: `BS_ALLOWED_ORIGINS`, `BS_ENCRYPTION_KEY`, `BS_CONFIRM_TTL`.
 
 ### `app/database.py` — the database
