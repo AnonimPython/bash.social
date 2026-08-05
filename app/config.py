@@ -69,6 +69,33 @@ class Settings(BaseSettings):
     confirm_ttl: int = 60
 
 
+    #* Default UI language for new accounts and guests ("ru" or "en").
+    #/ Язык интерфейса по умолчанию для новых аккаунтов и гостей ("ru" или "en").
+    default_lang: str = "ru"
+
+    #* Default theme for new accounts (any name from /theme ls).
+    #/ Тема по умолчанию для новых аккаунтов (любое имя из /theme ls).
+    default_theme: str = "kali"
+
+    #* Whether new registrations are allowed at all.
+    #/ Разрешена ли регистрация новых аккаунтов.
+    register_enabled: bool = True
+
+    #* Nick length bounds (validators.py builds its regex from these).
+    #/ Границы длины ника (валидаторы строят regex из этих значений).
+    nick_min: int = 5
+    nick_max: int = 15
+
+    #* Password length bounds.
+    #/ Границы длины пароля.
+    password_min: int = 8
+    password_max: int = 128
+
+    #* Max group name length.
+    #/ Максимальная длина названия группы.
+    group_name_max: int = 40
+
+
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
