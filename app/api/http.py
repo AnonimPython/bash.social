@@ -12,6 +12,7 @@ from app.cli.dispatcher import dispatch
 from app.cli.registry import REGISTERED
 from app.config import settings
 from app.database import session_factory
+from app.i18n import default_lang, translate
 from app.redis_client import redis_client
 from app.realtime import manager
 from app.services.session_service import session_user
@@ -56,25 +57,36 @@ async def api_me(request: Request, token: str = ""):
             chat = await load_chat(redis_client, user.id)
 
     if user is None:
-        return {"me": None, "prompt": "guest@bash.social:~$", "chat": None, "theme": "kali"}
+        return {
+            "me": None,
+            "prompt": "guest@bash.social:~$",
+            "chat": None,
+            "theme": settings.default_theme,
+            "lang": default_lang(),
+        }
 
     return {
         "me": {"nick": user.nick, "theme": user.theme},
         "prompt": build_prompt(user.nick, chat),
         "chat": chat,
         "theme": user.theme,
+        "lang": user.lang,
         "notifications": bool(user.notifications),
     }
 
 
+#* Command metadata used by tab-completion and the live hint. usage/help are
+#* translated for the requested language so the client hint follows the UI.
+#/ Метаданные команд для автодополнения и живой подсказки. usage/help переводятся
+#/ под запрошенный язык, чтобы подсказка клиента следовала за интерфейсом.
 @router.get("/api/commands")
-async def api_commands():
+async def api_commands(lang: str = ""):
     return [
         {
             "name": cmd.name,
             "aliases": list(cmd.aliases),
-            "usage": cmd.usage,
-            "help": cmd.help,
+            "usage": translate(cmd.usage, lang),
+            "help": translate(cmd.help, lang),
         }
         for cmd in REGISTERED
     ]
@@ -99,7 +111,16 @@ async def api_command(body: CommandIn, request: Request):
         #/ Пользователь не видит внутренностей: ожидаемые ошибки диспетчер
         #/ уже превращает в строки CliError.
         logger.exception("HTTP command failed: %r", body.input[:100])
-        result = {"lines": [{"type": "err", "text": "Внутренняя ошибка терминала. Попробуй ещё раз."}]}
+        result = {
+            "lines": [
+                {
+                    "style": "err",
+                    "text": translate(
+                        "Внутренняя ошибка терминала. Попробуй ещё раз.", default_lang()
+                    ),
+                }
+            ]
+        }
     payload = {"type": "out", **result}
     if ctx.session_payload:
         payload["session"] = ctx.session_payload

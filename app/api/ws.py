@@ -12,6 +12,7 @@ from app.cli.context import TermContext
 from app.cli.dispatcher import dispatch
 from app.config import settings
 from app.database import session_factory
+from app.i18n import default_lang, translate
 from app.redis_client import redis_client
 from app.realtime import manager
 from app.security.websocket import origin_is_allowed
@@ -43,16 +44,30 @@ async def terminal_ws(websocket: WebSocket):
         while True:
             raw = await websocket.receive_text()
             if len(raw) > settings.max_ws_message:
-                await websocket.send_json({"type": "err", "text": "Сообщение слишком большое."})
+                await websocket.send_json(
+                    {
+                        "type": "err",
+                        "text": translate("Сообщение слишком большое.", default_lang()),
+                    }
+                )
                 continue
 
             try:
                 data = json.loads(raw)
             except ValueError:
-                await websocket.send_json({"type": "err", "text": "Некорректный JSON."})
+                await websocket.send_json(
+                    {"type": "err", "text": translate("Некорректный JSON.", default_lang())}
+                )
                 continue
             if not isinstance(data, dict):
-                await websocket.send_json({"type": "err", "text": "Некорректный формат сообщения."})
+                await websocket.send_json(
+                    {
+                        "type": "err",
+                        "text": translate(
+                            "Некорректный формат сообщения.", default_lang()
+                        ),
+                    }
+                )
                 continue
 
             kind = data.get("type")
@@ -80,7 +95,13 @@ async def terminal_ws(websocket: WebSocket):
                     logger.exception("WS command failed: %r", str(data.get("input"))[:100])
                     result = {
                         "lines": [
-                            {"style": "err", "text": "Внутренняя ошибка терминала. Попробуй ещё раз."}
+                            {
+                                "style": "err",
+                                "text": translate(
+                                    "Внутренняя ошибка терминала. Попробуй ещё раз.",
+                                    default_lang(),
+                                ),
+                            }
                         ]
                     }
 
@@ -98,7 +119,9 @@ async def terminal_ws(websocket: WebSocket):
                 await websocket.send_json(payload)
                 continue
 
-            await websocket.send_json({"type": "err", "text": "Неизвестный тип сообщения."})
+            await websocket.send_json(
+                {"type": "err", "text": translate("Неизвестный тип сообщения.", default_lang())}
+            )
 
     except WebSocketDisconnect:
         pass
