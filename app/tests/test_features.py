@@ -158,13 +158,60 @@ async def test_language_lists_and_switches(env):
 
     result = await run(ctx, "/language English")
     assert result["lang"] == "en"
-    assert "UI language: Русский" in texts(result["lines"])
+    assert "Interface language: English" in texts(result["lines"])
+    assert "UI language: Russian" in texts(result["lines"])
 
     result = await run(ctx, "/language русский")
     assert result["lang"] == "ru"
 
     result = await run(ctx, "/language klingon")
     assert "Такого языка нет" in texts(result["lines"])
+
+
+#* ---------------------------------------------------------------
+#* Switching to English translates every command, not just /language
+#* ---------------------------------------------------------------
+#* Переход на английский переводит все команды, а не только /language.
+async def test_en_translates_command_output(env):
+    make_ctx, _, _ = env
+    ctx = make_ctx(ip="10.0.0.1")
+    await run(ctx, "/register alexxx secret123")
+    await run(ctx, "/language English")
+
+    result = await run(ctx, "/settings")
+    assert "SETTINGS" in texts(result["lines"])
+    assert "who can message you" in texts(result["lines"])
+
+    result = await run(ctx, "/whoami")
+    assert "PROFILE" in texts(result["lines"])
+    assert "nick:" in texts(result["lines"])
+
+    result = await run(ctx, "/theme")
+    assert "Current theme:" in texts(result["lines"])
+
+
+#* ---------------------------------------------------------------
+#* In English mode user content (messages, nicks) stays untouched
+#* ---------------------------------------------------------------
+#* В английском режиме пользовательский контент (сообщения, ники) не меняется.
+async def test_en_keeps_user_content_in_russian(env):
+    make_ctx, _, _ = env
+    alex = make_ctx(ip="10.0.0.1")
+    bob = make_ctx(ip="10.0.0.2")
+
+    await run(alex, "/register alexxx secret123")
+    await run(bob, "/register bobbbb secret456")
+    await run(alex, "/adduser bobbbb")
+    await run(bob, "/accept alexxx")
+    await run(alex, "/language English")
+    await run(alex, "/contact bobbbb")
+    await run(alex, "/msg сообщение на русском")
+
+    result = await run(alex, "/contact bobbbb")
+    flat = texts(result["lines"])
+    assert "сообщение на русском" in flat
+    assert "chat" in flat
+    assert "переписка" not in flat
 
 
 #* ---------------------------------------------------------------
