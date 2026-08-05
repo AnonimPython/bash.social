@@ -20,6 +20,7 @@
   var state = {
     token: localStorage.getItem("bs_token") || "",
     theme: localStorage.getItem("bs_theme") || "kali",
+    lang: "ru",
     nick: null,
     prompt: "guest@bash.social:~$",
     chat: null,
@@ -33,6 +34,21 @@
     retry: 0,
     clockTimer: null,
   };
+
+  /* Client chrome is translated here; command output arrives pre-translated
+     from the server (payload.lang tells us which language the user picked). */
+  /* Клиентский интерфейс переводится здесь; вывод команд приходит уже
+     переведённым с сервера (payload.lang сообщает выбранный язык). */
+  function L(ru, en) {
+    return state.lang === "en" ? en : ru;
+  }
+
+  function applyLang(lang) {
+    if (!lang) return;
+    state.lang = lang;
+    document.documentElement.lang = lang === "en" ? "en" : "ru";
+    applyTheme(state.theme);
+  }
 
   init();
 
@@ -65,18 +81,19 @@
       .then(function (d) {
         if (d.me) {
           state.nick = d.me.nick;
+          applyLang(d.lang);
           applyTheme(d.theme || state.theme);
           setPrompt(d.prompt);
           state.chat = d.chat || null;
           if (d.notifications !== undefined) state.notifications = d.notifications;
-          printBanner("Сессия восстановлена. Привет, " + d.me.nick + "!");
+          printBanner(L("Сессия восстановлена. Привет, ", "Session restored. Hi, ") + d.me.nick + "!");
         }
       })
       .catch(function () {});
   }
 
   function loadCommands() {
-    fetch("/api/commands")
+    fetch("/api/commands?lang=" + encodeURIComponent(state.lang))
       .then(function (r) { return r.json(); })
       .then(function (list) {
         state.cmds = {};
@@ -99,7 +116,7 @@
     ws.onopen = function () {
       state.connected = true;
       state.retry = 0;
-      setStatus("ws: соединено");
+      setStatus(L("ws: соединено", "ws: connected"));
       if (state.token) {
         ws.send(JSON.stringify({ type: "auth", token: state.token }));
       }
@@ -113,7 +130,7 @@
 
     ws.onclose = function () {
       state.connected = false;
-      setStatus("ws: нет связи");
+      setStatus(L("ws: нет связи", "ws: disconnected"));
       scheduleReconnect();
     };
 
@@ -191,6 +208,7 @@
       applyTheme(m.theme);
       localStorage.setItem("bs_theme", m.theme);
     }
+    if (m.lang) applyLang(m.lang);
     if (m.me) state.nick = m.me.nick;
     if (m.prompt) setPrompt(m.prompt);
     if (m.chat !== undefined) state.chat = m.chat;
@@ -221,8 +239,8 @@
       if (now - last < NOTIFY_COOLDOWN) return;
       state.lastNotify[m.from] = now;
       print([
-        { style: "notice", text: "  " + m.from + " написал(а) сообщение" },
-        { style: "dim", text: "  ответить: /msg " + m.from + " привет" },
+        { style: "notice", text: "  " + m.from + L(" написал(а) сообщение", " sent a message") },
+        { style: "dim", text: L("  ответить: /msg ", "  reply: /msg ") + m.from + " привет" },
       ]);
     }
   }
@@ -231,24 +249,24 @@
   function handleNotice(m) {
     if (m.kind === "friend_request") {
       print([
-        { style: "notice", text: "  " + m.from + " хочет добавить тебя в друзья" },
-        { style: "dim", text: "  принять: /accept " + m.from + " · отклонить: /reject " + m.from },
-        { style: "dim", text: "  начать чат: /contact " + m.from },
+        { style: "notice", text: "  " + m.from + L(" хочет добавить тебя в друзья", " wants to add you as a friend") },
+        { style: "dim", text: L("  принять: /accept ", "  accept: /accept ") + m.from + L(" · отклонить: /reject ", " · decline: /reject ") + m.from },
+        { style: "dim", text: L("  начать чат: /contact ", "  start a chat: /contact ") + m.from },
       ]);
     } else if (m.kind === "friend_accept") {
       print([
-        { style: "notice", text: "  " + m.from + " принял(а) заявку в друзья" },
-        { style: "dim", text: "  начать общение: /contact " + m.from },
+        { style: "notice", text: "  " + m.from + L(" принял(а) заявку в друзья", " accepted your friend request") },
+        { style: "dim", text: L("  начать общение: /contact ", "  start messaging: /contact ") + m.from },
       ]);
     } else if (m.kind === "friend_reject") {
       print([
-        { style: "notice", text: "  " + m.from + " отклонил(а) заявку в друзья" },
-        { style: "dim", text: "  статус заявок: /requests" },
+        { style: "notice", text: "  " + m.from + L(" отклонил(а) заявку в друзья", " declined your friend request") },
+        { style: "dim", text: L("  статус заявок: /requests", "  request status: /requests") },
       ]);
     } else if (m.kind === "leave") {
       print([
-        { style: "notice", text: "  " + m.from + " вышел(а) из чата" },
-        { style: "dim", text: m.group ? "  в группе «" + m.group + "»" : "  ответить: /msg " + m.from + " привет" },
+        { style: "notice", text: "  " + m.from + L(" вышел(а) из чата", " left the chat") },
+        { style: "dim", text: m.group ? L("  в группе «", "  in group «") + m.group + "»" : L("  ответить: /msg ", "  reply: /msg ") + m.from + " привет" },
       ]);
     }
   }
@@ -371,7 +389,7 @@
     if (c) {
       $("#hint").textContent = c.usage + (c.help ? "   # " + c.help : "");
     } else if (v.indexOf(" ") !== -1) {
-      $("#hint").textContent = "неизвестная команда — набери /help";
+      $("#hint").textContent = L("неизвестная команда — набери /help", "unknown command — type /help");
     }
   }
 
@@ -381,13 +399,13 @@
   function setPrompt(p) {
     state.prompt = p;
     $("#prompt").textContent = p;
-    $("#title").textContent = p + " — bash.social";
+    $("#title").textContent = p + L(" — bash.social", " — bash.social");
   }
 
   function applyTheme(name) {
     state.theme = name;
     document.body.setAttribute("data-theme", name);
-    $("#theme-label").textContent = "тема: " + name;
+    $("#theme-label").textContent = L("тема: ", "theme: ") + name;
     if (window.applyThemeFx) window.applyThemeFx(name);
   }
 
