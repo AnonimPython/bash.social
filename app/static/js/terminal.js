@@ -48,6 +48,7 @@
     state.lang = lang;
     document.documentElement.lang = lang === "en" ? "en" : "ru";
     applyTheme(state.theme);
+    loadCommands();
   }
 
   init();
