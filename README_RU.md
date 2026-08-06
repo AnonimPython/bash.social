@@ -99,17 +99,17 @@ English description: [README.md](README.md).
 </p>
 
 <p align="center">
-  <img src="screenshots/themes/crt.png" alt="Тема CRT TV">
+  <img src="screenshots/themes/crt.jpg" alt="Тема CRT TV">
   <br><strong>CRT TV</strong> — старый телевизор: рябь, выпуклое стекло, мерцание
 </p>
 
 <p align="center">
-  <img src="screenshots/themes/hacker.png" alt="Тема Hacker">
+  <img src="screenshots/themes/hacker.jpg" alt="Тема Hacker">
   <br><strong>Hacker</strong> — неоновая зелень со свечением
 </p>
 
 <p align="center">
-  <img src="screenshots/themes/matrix.png" alt="Тема Matrix">
+  <img src="screenshots/themes/matrix.jpg" alt="Тема Matrix">
   <br><strong>Matrix</strong> — зелёный дождь из кода
 </p>
 

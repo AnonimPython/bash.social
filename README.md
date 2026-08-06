@@ -101,17 +101,17 @@ CRT effects:
 </p>
 
 <p align="center">
-  <img src="screenshots/themes/crt.png" alt="CRT TV theme">
+  <img src="screenshots/themes/crt.jpg" alt="CRT TV theme">
   <br><strong>CRT TV</strong> — old TV: static, curved glass, flicker
 </p>
 
 <p align="center">
-  <img src="screenshots/themes/hacker.png" alt="Hacker theme">
+  <img src="screenshots/themes/hacker.jpg" alt="Hacker theme">
   <br><strong>Hacker</strong> — neon green with a glow
 </p>
 
 <p align="center">
-  <img src="screenshots/themes/matrix.png" alt="Matrix theme">
+  <img src="screenshots/themes/matrix.jpg" alt="Matrix theme">
   <br><strong>Matrix</strong> — green rain of code
 </p>
 
