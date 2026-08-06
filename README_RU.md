@@ -19,6 +19,120 @@ English description: [README.md](README.md).
 - 17 тем терминала с CRT-эффектами.
 - Никакой телеметрии, внешних запросов и cookies.
 
+## Скриншоты
+
+Терминал — это полноценное окно браузера без кнопок: каждое действие — команда.
+Вот как это выглядит на практике.
+
+### Команды
+
+**Начало работы**
+
+<p align="center">
+  <img src="screenshots/commands/help.png" alt="Полный список команд — /help">
+</p>
+<p align="center"><em>Все команды по разделам, у каждой — подсказка: <code>/help</code>.</em></p>
+
+<p align="center">
+  <img src="screenshots/commands/whoami.png" alt="Карточка твоего аккаунта — /whoami">
+</p>
+<p align="center"><em>Твой аккаунт: ник, статус, друзья, непрочитанные: <code>/whoami</code>.</em></p>
+
+<p align="center">
+  <img src="screenshots/commands/whois-user-info.png" alt="Публичная карточка другого пользователя — /whois">
+</p>
+<p align="center"><em>Публичная карточка любого пользователя сети: <code>/whois ник</code>.</em></p>
+
+**Друзья и поиск**
+
+<p align="center">
+  <img src="screenshots/commands/users_list.png" alt="Все пользователи сети — /ls user">
+</p>
+<p align="center"><em>Все аккаунты в сети: <code>/ls user</code>.</em></p>
+
+<p align="center">
+  <img src="screenshots/commands/friends_users.png" alt="Друзья со статусом онлайн — /ls my_users">
+</p>
+<p align="center"><em>Твои друзья со статусом онлайн / офлайн: <code>/ls my_users</code>.</em></p>
+
+<p align="center">
+  <img src="screenshots/commands/find.png" alt="Поиск по нику — /find">
+</p>
+<p align="center"><em>Поиск по части ника, без точного совпадения: <code>/find</code>.</em></p>
+
+**Настройки, язык и темы**
+
+<p align="center">
+  <img src="screenshots/commands/settings.png" alt="Настройки аккаунта — /settings">
+</p>
+<p align="center"><em>Настройки аккаунта с подсказками прямо в выводе: <code>/settings</code>.</em></p>
+
+<p align="center">
+  <img src="screenshots/commands/language.png" alt="Язык интерфейса — /language">
+</p>
+<p align="center"><em>Смена языка интерфейса: <code>/language</code>.</em></p>
+
+<p align="center">
+  <img src="screenshots/commands/theme_list.png" alt="Каталог тем — /theme ls">
+</p>
+<p align="center"><em>Полный каталог тем с описаниями: <code>/theme ls</code>.</em></p>
+
+**История команд**
+
+<p align="center">
+  <img src="screenshots/commands/history-of-commands.png" alt="История команд — /history">
+</p>
+<p align="center"><em>Последние набранные команды (до 100): <code>/history</code>.</em></p>
+
+### Темы
+
+Семнадцать встроенных тем. Каждая меняет приглашение, палитру и CRT-эффекты:
+
+<p align="center">
+  <img src="screenshots/themes/macos.png" alt="Тема Apple Terminal">
+  <br><strong>Apple Terminal</strong> — полупрозрачное тёмное окно терминала macOS
+</p>
+
+<p align="center">
+  <img src="screenshots/themes/amber.png" alt="Тема Amber Phosphor">
+  <br><strong>Amber Phosphor</strong> — янтарный фосфор, как в терминале Fallout
+</p>
+
+<p align="center">
+  <img src="screenshots/themes/crt.png" alt="Тема CRT TV">
+  <br><strong>CRT TV</strong> — старый телевизор: рябь, выпуклое стекло, мерцание
+</p>
+
+<p align="center">
+  <img src="screenshots/themes/hacker.png" alt="Тема Hacker">
+  <br><strong>Hacker</strong> — неоновая зелень со свечением
+</p>
+
+<p align="center">
+  <img src="screenshots/themes/matrix.png" alt="Тема Matrix">
+  <br><strong>Matrix</strong> — зелёный дождь из кода
+</p>
+
+<p align="center">
+  <img src="screenshots/themes/paper.png" alt="Тема Paper Terminal">
+  <br><strong>Paper Terminal</strong> — светлая тема, бумага и краска
+</p>
+
+<p align="center">
+  <img src="screenshots/themes/phantom.png" alt="Тема Phantom">
+  <br><strong>Phantom</strong> — белый текст на глубоком чёрном, призрачный вайб
+</p>
+
+<p align="center">
+  <img src="screenshots/themes/retro.png" alt="Тема Windows Retro">
+  <br><strong>Windows Retro</strong> — голубой фон старого окна Command Prompt
+</p>
+
+<p align="center">
+  <img src="screenshots/themes/tokyonight.png" alt="Тема Tokyo Night">
+  <br><strong>Tokyo Night</strong> — неоновая ночная палитра TokyoNight
+</p>
+
 ## Roadmap (план развития)
 
 Легенда: `[x]` сделано · `[ ]` в плане. Галочки обновляются по мере развития.

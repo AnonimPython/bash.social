@@ -20,6 +20,121 @@ Detailed developer documentation: [ABOUT_PROJECT_ENG.md](ABOUT_PROJECT_ENG.md).
 - 17 terminal themes with CRT effects.
 - No telemetry, no external requests, no cookies.
 
+## Screenshots
+
+The terminal is a full browser window without buttons — every action is a
+command. Here is how it looks in practice.
+
+### Commands
+
+**Getting started**
+
+<p align="center">
+  <img src="screenshots/commands/help.png" alt="Full command reference — /help">
+</p>
+<p align="center"><em>Every command grouped by section, each with a hint: <code>/help</code>.</em></p>
+
+<p align="center">
+  <img src="screenshots/commands/whoami.png" alt="Your account card — /whoami">
+</p>
+<p align="center"><em>Your account: nick, status, friends, unread counters: <code>/whoami</code>.</em></p>
+
+<p align="center">
+  <img src="screenshots/commands/whois-user-info.png" alt="Another user's public card — /whois">
+</p>
+<p align="center"><em>A public card of any user on the network: <code>/whois nick</code>.</em></p>
+
+**Friends and user search**
+
+<p align="center">
+  <img src="screenshots/commands/users_list.png" alt="Everyone on the network — /ls user">
+</p>
+<p align="center"><em>Every account on the network: <code>/ls user</code>.</em></p>
+
+<p align="center">
+  <img src="screenshots/commands/friends_users.png" alt="Friends with online status — /ls my_users">
+</p>
+<p align="center"><em>Your friends with online / offline status: <code>/ls my_users</code>.</em></p>
+
+<p align="center">
+  <img src="screenshots/commands/find.png" alt="Nick search — /find">
+</p>
+<p align="center"><em>Search by a nick fragment, without an exact match: <code>/find</code>.</em></p>
+
+**Settings, language and themes**
+
+<p align="center">
+  <img src="screenshots/commands/settings.png" alt="Account settings — /settings">
+</p>
+<p align="center"><em>Account settings with inline hints: <code>/settings</code>.</em></p>
+
+<p align="center">
+  <img src="screenshots/commands/language.png" alt="Interface language — /language">
+</p>
+<p align="center"><em>Switch the interface language: <code>/language</code>.</em></p>
+
+<p align="center">
+  <img src="screenshots/commands/theme_list.png" alt="Theme catalogue — /theme ls">
+</p>
+<p align="center"><em>The full theme catalogue with descriptions: <code>/theme ls</code>.</em></p>
+
+**Command history**
+
+<p align="center">
+  <img src="screenshots/commands/history-of-commands.png" alt="Command history — /history">
+</p>
+<p align="center"><em>The last commands you typed (up to 100): <code>/history</code>.</em></p>
+
+### Themes
+
+Seventeen built-in themes. Each changes the prompt, the color palette and the
+CRT effects:
+
+<p align="center">
+  <img src="screenshots/themes/macos.png" alt="Apple Terminal theme">
+  <br><strong>Apple Terminal</strong> — translucent dark macOS terminal window
+</p>
+
+<p align="center">
+  <img src="screenshots/themes/amber.png" alt="Amber Phosphor theme">
+  <br><strong>Amber Phosphor</strong> — amber phosphor, like in a Fallout terminal
+</p>
+
+<p align="center">
+  <img src="screenshots/themes/crt.png" alt="CRT TV theme">
+  <br><strong>CRT TV</strong> — old TV: static, curved glass, flicker
+</p>
+
+<p align="center">
+  <img src="screenshots/themes/hacker.png" alt="Hacker theme">
+  <br><strong>Hacker</strong> — neon green with a glow
+</p>
+
+<p align="center">
+  <img src="screenshots/themes/matrix.png" alt="Matrix theme">
+  <br><strong>Matrix</strong> — green rain of code
+</p>
+
+<p align="center">
+  <img src="screenshots/themes/paper.png" alt="Paper Terminal theme">
+  <br><strong>Paper Terminal</strong> — light theme, paper and ink
+</p>
+
+<p align="center">
+  <img src="screenshots/themes/phantom.png" alt="Phantom theme">
+  <br><strong>Phantom</strong> — white text on deep black, ghostly vibe
+</p>
+
+<p align="center">
+  <img src="screenshots/themes/retro.png" alt="Windows Retro theme">
+  <br><strong>Windows Retro</strong> — blue background of an old Command Prompt window
+</p>
+
+<p align="center">
+  <img src="screenshots/themes/tokyonight.png" alt="Tokyo Night theme">
+  <br><strong>Tokyo Night</strong> — neon night TokyoNight palette
+</p>
+
 ## Roadmap
 
 Legend: `[x]` done · `[ ]` planned. Checkmarks are updated as the project grows.
