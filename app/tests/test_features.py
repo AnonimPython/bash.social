@@ -189,6 +189,9 @@ async def test_en_translates_command_output(env):
     result = await run(ctx, "/theme")
     assert "Current theme:" in texts(result["lines"])
 
+    result = await run(ctx, "/theme vim")
+    assert "Theme updated:" in texts(result["lines"])
+
 
 #* ---------------------------------------------------------------
 #* In English mode user content (messages, nicks) stays untouched
