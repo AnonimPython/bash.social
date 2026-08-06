@@ -1,5 +1,9 @@
 # bash.social
 
+<p align="center">
+  <img src="screenshots/logo.jpeg" alt="bash.social logo">
+</p>
+
 A browser-based terminal that works as a messenger. No mouse, no buttons:
 registration, friends, private and group chats, settings — everything is done
 with commands typed into a command line. Messages arrive in real time over
