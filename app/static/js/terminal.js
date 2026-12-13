@@ -233,7 +233,7 @@
      otherwise show ONE notification per sender per NOTIFY_COOLDOWN ms. */
   /* Входящие в реальном времени: рисуем рядом, если мы в этом чате,
      иначе показываем ОДНО уведомление от отправителя за NOTIFY_COOLDOWN мс. */
-  var NOTIFY_COOLDOWN = 5 * 60 * 1000;
+  var NOTIFY_COOLDOWN = 30 * 1000;
 
   function handleMsg(m) {
     var active = state.chat && m.ref && state.chat.ref === m.ref;
