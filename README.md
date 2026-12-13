@@ -87,7 +87,7 @@ command. Here is how it looks in practice.
 <p align="center">
   <img src="screenshots/commands/history-of-commands.png" alt="Command history — /history">
 </p>
-<p align="center"><em>The last commands you typed (up to 100): <code>/history</code>.</em></p>
+<p align="center"><em>The last commands you typed (up to 20): <code>/history</code>.</em></p>
 
 ### Themes
 
@@ -589,7 +589,7 @@ are shorter synonyms — both spellings work.
 | --- | --- | --- |
 | `/help [command]` | — | Lists all commands, or shows help for one command. |
 | `/clear` | `cls` | Clears the terminal screen. |
-| `/history` | — | Shows the last entered commands (up to 100). |
+| `/history` | — | Shows the last entered commands (up to 20). |
 
 Flow helpers: `/y` / `/n` confirm or cancel a pending action (`/block`,
 `/delete_account`). Plain text (a line without `/`) is sent as a message into

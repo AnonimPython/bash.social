@@ -44,7 +44,7 @@ class Settings(BaseSettings):
     max_msg: int = 2000
 
     page_size: int = 40
-    hist_len: int = 100
+    hist_len: int = 20
 
     #* Session and transport hardening.
     #/ Ужесточение сессий и транспорта.

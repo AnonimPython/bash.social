@@ -4,6 +4,7 @@
 
 from app.cli.parser import parse_page
 from app.cli.registry import REGISTERED, command
+from app.config import settings
 from app.utils.lines import accent, clear_line, dim, err, head, mixed, plain, seg
 
 GROUP_ORDER = (
@@ -74,12 +75,12 @@ async def cmd_clear(ctx, args):
 @command(
     "history",
     usage="/history [количество]",
-    help="Показывает последние введённые команды (до 100).",
+    help="Показывает последние введённые команды (до 20).",
     group="СИСТЕМА",
 )
 async def cmd_history(ctx, args):
     n = parse_page(args[0]) if args else 10
-    n = min(n, 100)
+    n = min(n, settings.hist_len)
 
     items = await ctx.redis.lrange(f"hist:{ctx.user.id}", 0, n - 1)
     items = list(reversed(items))

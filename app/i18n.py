@@ -129,7 +129,7 @@ _EN = {
     "Меняет язык интерфейса. Без аргумента показывает список языков.": "Changes the interface language. Without an argument lists languages.",
     "Список всех команд или справка по конкретной команде.": "Lists all commands or help for one command.",
     "Очищает экран терминала.": "Clears the terminal screen.",
-    "Показывает последние введённые команды (до 100).": "Shows the last entered commands (up to 100).",
+    "Показывает последние введённые команды (до 20).": "Shows the last entered commands (up to 20).",
 
     # Auth.
     "Сначала выйди из чата: /leave": "Leave the chat first: /leave",
