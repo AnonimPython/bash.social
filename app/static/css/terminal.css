@@ -88,6 +88,18 @@ body {
 .line.notice { color: var(--notice); }
 .line.echo { opacity: .92; }
 
+.chat-img {
+  display: block;
+  max-width: min(100%, 480px);
+  max-height: 320px;
+  width: auto;
+  height: auto;
+  margin: 4px 0;
+  border-radius: 6px;
+  border: 1px solid var(--chrome-border);
+  background: #000;
+}
+
 span.plain { color: var(--fg); }
 span.ok { color: var(--ok); }
 span.err { color: var(--err); }

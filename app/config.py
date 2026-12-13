@@ -46,6 +46,13 @@ class Settings(BaseSettings):
     page_size: int = 40
     hist_len: int = 20
 
+    #* Image messages (/img): disk cache and compression limits.
+    #/ Картинки (/img): дисковый кэш и лимиты сжатия.
+    media_dir: str = "media"
+    image_max_bytes: int = 8 * 1024 * 1024
+    image_max_side: int = 1280
+    image_quality: int = 85
+
     #* Session and transport hardening.
     #/ Ужесточение сессий и транспорта.
     max_sessions: int = 5

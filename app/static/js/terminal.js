@@ -10,6 +10,10 @@
   /* Commands that carry a secret or private content are never remembered. */
   var PRIVATE_CMDS = ["password", "msg", "contact"];
 
+  /* /img messages are stored as "[img] /media/<sha256>.jpg". Only local
+     content-addressed paths match, so nothing from the outside can be loaded. */
+  var IMG_RE = /^\[img\] (\/media\/[a-f0-9]{64}\.jpg)$/;
+
   function loadHist() {
     try {
       var saved = JSON.parse(sessionStorage.getItem(HIST_KEY) || "[]");
@@ -281,19 +285,31 @@
   function print(lines) {
     var out = $("#output");
     for (var i = 0; i < lines.length; i++) {
-      var L = lines[i];
-      if (!L) continue;
-      if (L.style === "clear") { out.textContent = ""; continue; }
+      var line = lines[i];
+      if (!line) continue;
+      if (line.style === "clear") { out.textContent = ""; continue; }
 
       var row = document.createElement("div");
-      row.className = "line " + (L.style || "plain");
+      row.className = "line " + (line.style || "plain");
 
-      var segs = L.seg
-        ? L.seg
-        : [{ style: L.style || "plain", text: L.text || "" }];
+      var segs = line.seg
+        ? line.seg
+        : [{ style: line.style || "plain", text: line.text || "" }];
 
       for (var j = 0; j < segs.length; j++) {
         var s = segs[j];
+        var match = (s.style || "plain") === "plain" ? IMG_RE.exec(s.text || "") : null;
+        if (match) {
+          var img = document.createElement("img");
+          img.className = "chat-img";
+          img.src = match[1];
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.referrerPolicy = "no-referrer";
+          img.alt = L("фото", "photo");
+          row.appendChild(img);
+          continue;
+        }
         var span = document.createElement("span");
         span.className = s.style || "plain";
         span.textContent = s.text;

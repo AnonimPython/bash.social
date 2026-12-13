@@ -14,6 +14,7 @@ from app.services import (
     chat_service,
     friendship_service,
     group_service,
+    image_service,
     user_service,
 )
 from app.services.chat_service import fmt_clock
@@ -140,6 +141,54 @@ async def cmd_contact(ctx, args):
 )
 async def cmd_msg(ctx, args):
     return await send_text(ctx, " ".join(args))
+
+
+#* Downloads an image by URL, compresses it and sends it to the current chat.
+#/ Скачивает картинку по ссылке, сжимает и отправляет в текущий чат.
+@command(
+    "img",
+    usage="/img <ссылка>",
+    help="Отправляет картинку по ссылке в текущий чат (jpeg/jpg/png/webp).",
+    group="СООБЩЕНИЯ",
+)
+async def cmd_img(ctx, args):
+    if ctx.user is None:
+        return [err("Сначала войди в систему: /login <ник>")]
+    if ctx.chat is None:
+        return [
+            err("Ты не в чате."),
+            dim("Открой личку: /contact <ник> · Группы: /group help"),
+        ]
+    if not args:
+        return usage_hint(ctx)
+
+    url = strip_quotes(" ".join(args)).strip()
+    if not await check(ctx.redis, f"rl:msg:{ctx.user.id}", 60, 60):
+        return [err("Слишком много сообщений. Подожди минуту.")]
+
+    try:
+        path = await image_service.fetch_and_cache(url)
+    except CliError as exc:
+        return convert_cli(exc)
+
+    text = image_service.IMG_PREFIX + path
+
+    async with ctx.open_db() as db:
+        if ctx.chat["kind"] == "dm":
+            receiver = await db.get(User, int(ctx.chat["id"]))
+            if receiver is None:
+                return [err("Собеседник не найден.")]
+            try:
+                msg = await chat_service.send_dm(db, ctx.manager, ctx.user, receiver, text)
+            except CliError as exc:
+                return convert_cli(exc)
+            return [chat_line(ctx.user.nick, text, fmt_clock(msg.created_at))]
+
+        gid = int(ctx.chat["id"])
+        if await group_service.role_of(db, ctx.user.id, gid) is None:
+            return [err("Ты не участник этой группы.")]
+        msg = await chat_service.send_group_message(db, ctx.manager, ctx.user, gid, text)
+        return [chat_line(ctx.user.nick, text, fmt_clock(msg.created_at))]
 
 
 @command(

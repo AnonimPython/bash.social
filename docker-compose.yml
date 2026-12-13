@@ -45,6 +45,9 @@ services:
         condition: service_healthy
     ports:
       - "8000:8000"
+    volumes:
+      - media:/srv/app/media
 
 volumes:
   pgdata:
+  media:

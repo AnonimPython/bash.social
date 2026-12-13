@@ -546,6 +546,7 @@ are shorter synonyms — both spellings work.
 | --- | --- | --- |
 | `/contact <nick>` | `open` | Opens a private chat and shows its history. |
 | `/msg <text>` | — | Sends a message in the current chat. Plain text without `/msg` also works. |
+| `/img <url>` | — | Downloads an image by link, compresses it and sends it to the current chat. |
 | `/leave` | — | Leaves the current chat — private or group. |
 | `/clear_chat` | `wipe` | Deletes all messages of the current chat; the chat itself stays open. |
 

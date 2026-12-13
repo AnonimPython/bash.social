@@ -24,6 +24,8 @@ from app.database import engine, init_db
 from app.security.middleware import SecurityHeadersMiddleware
 
 STATIC_DIR = Path(__file__).parent / "static"
+MEDIA_DIR = Path(settings.media_dir)
+MEDIA_DIR.mkdir(parents=True, exist_ok=True)
 
 
 @asynccontextmanager
@@ -38,6 +40,7 @@ app = FastAPI(title=settings.app_name, lifespan=lifespan)
 app.add_middleware(SecurityHeadersMiddleware)
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+app.mount("/media", StaticFiles(directory=str(MEDIA_DIR)), name="media")
 app.include_router(http_router)
 app.include_router(ws_router)
 
