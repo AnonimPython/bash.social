@@ -14,6 +14,14 @@
      content-addressed paths match, so nothing from the outside can be loaded. */
   var IMG_RE = /^\[img\] (\/media\/[a-f0-9]{64}\.jpg)$/;
 
+  /* /table messages look like "[table] [[\"A\",\"B\"],[\"1\",\"2\"]]".
+     Cells are text; a cell that is exactly [link:https://...] becomes a link. */
+  var TABLE_RE = /^\[table\] (\[.*\])$/;
+  var LINK_RE = /^\[link:(https?:\/\/[^\s\]]+)\]$/i;
+  var TABLE_MAX_ROWS = 15;
+  var TABLE_MAX_COLS = 8;
+  var TABLE_CELL_MAX = 600;
+
   function loadHist() {
     try {
       var saved = JSON.parse(sessionStorage.getItem(HIST_KEY) || "[]");
@@ -276,6 +284,70 @@
     }
   }
 
+  function parseTable(text) {
+    var m = TABLE_RE.exec(text || "");
+    if (!m) return null;
+    var rows;
+    try { rows = JSON.parse(m[1]); } catch (e) { return null; }
+    if (!Array.isArray(rows) || rows.length < 2 || rows.length > TABLE_MAX_ROWS) return null;
+    var cols = Array.isArray(rows[0]) ? rows[0].length : 0;
+    if (cols < 1 || cols > TABLE_MAX_COLS) return null;
+    for (var i = 0; i < rows.length; i++) {
+      if (!Array.isArray(rows[i]) || rows[i].length !== cols) return null;
+      for (var j = 0; j < cols; j++) {
+        var cell = rows[i][j];
+        if (typeof cell !== "string" || cell.length > TABLE_CELL_MAX) return null;
+      }
+    }
+    return rows;
+  }
+
+  function buildTable(rows) {
+    var wrap = document.createElement("div");
+    wrap.className = "chat-table";
+    var table = document.createElement("table");
+    var thead = document.createElement("thead");
+    var tbody = document.createElement("tbody");
+    var header = rows[0];
+    var labels = [];
+
+    var htr = document.createElement("tr");
+    for (var c = 0; c < header.length; c++) {
+      labels.push(header[c]);
+      var th = document.createElement("th");
+      th.textContent = header[c];
+      htr.appendChild(th);
+    }
+    thead.appendChild(htr);
+
+    for (var r = 1; r < rows.length; r++) {
+      var tr = document.createElement("tr");
+      for (var k = 0; k < header.length; k++) {
+        var td = document.createElement("td");
+        var value = String(rows[r][k]);
+        td.dataset.label = labels[k];
+        var link = LINK_RE.exec(value);
+        if (link) {
+          var a = document.createElement("a");
+          a.href = link[1];
+          a.textContent = link[1];
+          a.target = "_blank";
+          a.rel = "noopener noreferrer nofollow";
+          td.appendChild(a);
+        } else {
+          td.textContent = value;
+        }
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+
+    table.appendChild(thead);
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    return wrap;
+  }
+
   function printBanner(text) {
     print([{ style: "dim", text: text }]);
   }
@@ -308,6 +380,11 @@
           img.referrerPolicy = "no-referrer";
           img.alt = L("фото", "photo");
           row.appendChild(img);
+          continue;
+        }
+        var table = (s.style || "plain") === "plain" ? parseTable(s.text || "") : null;
+        if (table) {
+          row.appendChild(buildTable(table));
           continue;
         }
         var span = document.createElement("span");

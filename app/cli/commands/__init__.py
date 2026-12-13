@@ -10,5 +10,6 @@ from app.cli.commands import (  # noqa: F401
     groups,
     settings,
     system,
+    table,
     themes,
 )

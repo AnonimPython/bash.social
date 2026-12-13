@@ -53,6 +53,13 @@ class Settings(BaseSettings):
     image_max_side: int = 1280
     image_quality: int = 85
 
+    #* Table messages (/table): small grids of text and links.
+    #/ Таблицы (/table): небольшие сетки из текста и ссылок.
+    table_max_cols: int = 8
+    table_max_rows: int = 15
+    table_cell_max: int = 60
+    table_link_max: int = 512
+
     #* Session and transport hardening.
     #/ Ужесточение сессий и транспорта.
     max_sessions: int = 5

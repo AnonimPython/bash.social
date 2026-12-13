@@ -99,6 +99,7 @@ _EN = {
     "/language [язык]": "/language [language]",
     "/help [команда]": "/help [command]",
     "/history [количество]": "/history [count]",
+    "/table <заголовки> ; <строка> ; ...": "/table <headers> ; <row> ; ...",
 
     # Help strings (registry).
     "Создаёт аккаунт и сразу входит в систему.": "Creates an account and logs you in right away.",
@@ -130,6 +131,14 @@ _EN = {
     "Список всех команд или справка по конкретной команде.": "Lists all commands or help for one command.",
     "Очищает экран терминала.": "Clears the terminal screen.",
     "Показывает последние введённые команды (до 20).": "Shows the last entered commands (up to 20).",
+    "Отправляет таблицу в текущий чат. Ячейки через |, строки через ;. Ссылка в ячейке: [link:https://...]": "Sends a table to the current chat. Cells use |, rows use ;. A link cell: [link:https://...]",
+    "ТАБЛИЦА": "TABLE",
+    "Первая строка — заголовок. Строки через ; , ячейки через |.": "The first row is the header. Rows use ; , cells use |.",
+    "Пример:": "Example:",
+    "Ссылка в ячейке: /table Сайт ; [link:https://example.com]": "Link in a cell: /table Site ; [link:https://example.com]",
+    "Нужен заголовок и хотя бы одна строка.": "A header row and at least one row are required.",
+    "Некорректная ссылка. Формат: [link:https://...]": "Invalid link. Format: [link:https://...]",
+    "Таблица слишком большая.": "Table is too large.",
 
     # Auth.
     "Сначала выйди из чата: /leave": "Leave the chat first: /leave",
@@ -400,6 +409,10 @@ _TPL = {
     "Пароль слишком короткий. Минимум {n} символов.": "Password too short. At least {n} characters.",
     "Пароль слишком длинный. Максимум {n} символов.": "Password too long. Max {n} characters.",
     "Использование: {usage}": "Usage: {usage}",
+    "Слишком много строк: максимум {settings.table_max_rows}.": "Too many rows: max {n}.",
+    "Слишком много колонок: максимум {settings.table_max_cols}.": "Too many columns: max {n}.",
+    "Ячейка слишком длинная: максимум {limit} символов.": "Cell is too long: max {n} characters.",
+    "Лимиты: до {settings.table_max_cols} колонок, {settings.table_max_rows} строк, {settings.table_cell_max} символов.": "Limits: up to {c} columns, {r} rows, {m} characters.",
 }
 
 #* Compiled template patterns: (regex, [placeholder names in order]).
